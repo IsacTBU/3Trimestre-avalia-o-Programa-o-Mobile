@@ -1,1 +1,199 @@
+import React from 'react';
+import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
+
+const ProfileCard = () => {
+ 
+  const profileData = {
+    name: 'Mr Beast',
+    title: 'Influencer digital com vários seguidores em todas as suas redes sociais, que realiza desafios valendo prgrandes prêmios :)',
+    location: 'Greenville',
+    followers: '79,000,000',
+    following: '773',
+    // URLs de imagem (use um link real ou imagem local com 'require')
+    coverImageUrl: 'https://mrbeastjimmy.edgeone.app/'
+    avatarUrl: 'https://jimmy.edgeone.app/', // Exemplo de URL para o avatar
+  };
+
+  const handleFollowPress = () => {
+    alert('Você está seguindo ' + profileData.name);
+  };
+  
+  const handleEmailPress = () => {
+    alert('Tentando enviar um e-mail...');
+  };
+
+  return (
+    <View style={styles.card}>
+      {/* 1. Área da Capa e Avatar */}
+      <View style={styles.coverArea}>
+        {/* Imagem de Capa */}
+        <Image 
+          source={{ uri: profileData.coverImageUrl }} 
+          style={styles.coverImage} 
+        />
+        {/* Foto de Perfil (Avatar) */}
+        <Image 
+          source={{ uri: profileData.avatarUrl }} 
+          style={styles.avatar} 
+        />
+      </View>
+
+      {/* 2. Conteúdo do Perfil */}
+      <View style={styles.content}>
+        <Text style={styles.name}>{profileData.name}</Text>
+        <Text style={styles.title}>{profileData.title}</Text>
+
+        {/* Informações de Contato (usando caracteres simples) */}
+        <View style={styles.contactInfo}>
+          {/* Localização */}
+          <View style={styles.contactItem}>
+            <Text style={styles.iconSimples}>📍</Text>
+            <Text style={styles.contactText}>{profileData.location}</Text>
+          </View>
+          {/* E-mail (é um botão tocável) */}
+          <TouchableOpacity style={styles.contactItem} onPress={handleEmailPress}>
+            <Text style={styles.iconSimples}>✉️</Text> 
+            <Text style={[styles.contactText, { color: '#3498db' }]}>
+              Enviar E-mail
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* 3. Estatísticas (Followers/Following) */}
+        <View style={styles.statSection}>
+          {/* Followers */}
+          <View style={styles.stat}>
+            <Text style={styles.statNumber}>{profileData.followers}</Text>
+            <Text style={styles.statLabel}>Followers</Text>
+          </View>
+          {/* Following */}
+          <View style={styles.stat}>
+            <Text style={styles.statNumber}>{profileData.following}</Text>
+            <Text style={styles.statLabel}>Following</Text>
+          </View>
+        </View>
+
+        {/* 4. Botão Follow */}
+        <TouchableOpacity style={styles.followButton} onPress={handleFollowPress}>
+          <Text style={styles.followButtonText}>
+            Follow
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+// Estilos usando StyleSheet
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: 'white',
+    borderRadius: 10,
+    marginHorizontal: 20, 
+    marginTop: 50,
+    // Sombra simples (para dar efeito de "cartão")
+    elevation: 3, 
+    shadowColor: '#000', 
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    overflow: 'hidden', 
+  },
+  coverArea: {
+    height: 120, 
+    position: 'relative',
+  },
+  coverImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50, 
+    borderWidth: 4,
+    borderColor: 'white',
+    position: 'absolute',
+    bottom: -50, 
+    left: '50%',
+    marginLeft: -50, // Centraliza a imagem (metade da largura)
+  },
+  content: {
+    padding: 20,
+    paddingTop: 60, // Espaço para a foto de perfil
+    alignItems: 'center',
+  },
+  name: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 5,
+    color: '#333',
+  },
+  title: {
+    fontSize: 14,
+    color: '#777',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  // Estilo para a linha de Localização/E-mail
+  contactInfo: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    // Usando margin para simular espaçamento entre os itens
+    marginVertical: 15,
+  },
+  contactItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 10, // Espaçamento lateral entre os itens
+  },
+  iconSimples: {
+    fontSize: 14,
+    marginRight: 5,
+  },
+  contactText: {
+    fontSize: 14,
+    color: '#777',
+  },
+  // Estilo para a seção de estatísticas (Followers/Following)
+  statSection: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '100%',
+    borderTopWidth: 1,
+    borderTopColor: '#eee',
+    paddingVertical: 15,
+    marginBottom: 20,
+  },
+  stat: {
+    alignItems: 'center',
+    paddingHorizontal: 15,
+  },
+  statNumber: {
+    fontWeight: 'bold',
+    fontSize: 18,
+    color: '#333',
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#777',
+    marginTop: 2,
+  },
+  // Estilo para o botão "Follow"
+  followButton: {
+    width: '100%',
+    paddingVertical: 12,
+    backgroundColor: '#2ecc71', // Verde
+    borderRadius: 5,
+    alignItems: 'center',
+  },
+  followButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+});
+
+export default ProfileCard;
 
